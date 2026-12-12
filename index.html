@@ -124,7 +124,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Sete Lab · Oslo, Norway</span>
-    <span data-t="foot">This site uses no cookies or tracking.</span>
+    <span data-t="foot">No cookies. We only count visits anonymously.</span>
   </div>
 </footer>
 
@@ -140,7 +140,7 @@ var T = {
     f1:"Leksjoner fra «hva er en bank?» til «hva er P/E?»", f2:"En tidsmaskin gjennom ekte markedshistorie", f3:"Quizer, oppdrag og kursbevis",
     appBtn:"Åpne Seventh Sense", appMeta:"Gratis beta · English, Norsk, Português · Læring, ikke finansiell rådgivning",
     workK:"Jobb med oss", workT:"Noe som er for komplisert?", workB:"Sliter brukerne dine med noe? Vi kan hjelpe deg å gjøre det om til en tydelig, enkel app. Si hei:",
-    workBtn:"Send oss en e-post", foot:"Denne siden bruker ingen informasjonskapsler eller sporing." },
+    workBtn:"Send oss en e-post", foot:"Ingen informasjonskapsler. Vi teller bare besøk anonymt." },
   pt: { tag:"Damos sentido a tudo o resto.", lead:"Um pequeno estúdio em Oslo que transforma coisas complicadas em aplicações simples: para as nossas ideias, e para quem precisa de uma.", seven:"«Sete» é o número sete em português.",
     whatK:"O que fazemos", whatT:"Entra complicado, sai simples",
     c1t:"Aplicações simples", c1b:"Dinheiro, regras, sistemas: temas que a maioria acha confusos, explicados em palavras simples e passos pequenos.",
@@ -151,7 +151,7 @@ var T = {
     f1:"Lições desde «o que é um banco?» até «o que é o P/E?»", f2:"Uma máquina do tempo pela história real dos mercados", f3:"Questionários, missões e um certificado",
     appBtn:"Abrir o Seventh Sense", appMeta:"Beta gratuita · English, Norsk, Português · Educação, não aconselhamento financeiro",
     workK:"Trabalhe connosco", workT:"Algo complicado demais?", workB:"Se os seus utilizadores têm dificuldades com alguma coisa, podemos ajudar a transformá-la numa aplicação clara e simples. Diga olá:",
-    workBtn:"Envie-nos um e-mail", foot:"Este site não usa cookies nem rastreamento." }
+    workBtn:"Envie-nos um e-mail", foot:"Sem cookies. Só contamos visitas de forma anónima." }
 };
 var EN = {};
 document.querySelectorAll('[data-t]').forEach(function (el) { EN[el.getAttribute('data-t')] = el.textContent; });
@@ -167,5 +167,6 @@ var nl = (navigator.language || 'en').toLowerCase();
 if (nl.indexOf('nb') === 0 || nl.indexOf('nn') === 0 || nl.indexOf('no') === 0) setLang('nb');
 else if (nl.indexOf('pt') === 0) setLang('pt');
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d04447a72a2440f391e887f15f18a268"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
