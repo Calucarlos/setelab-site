@@ -58,6 +58,23 @@
   .mail { font-size:22px; font-weight:700; margin-top:14px; display:inline-block; }
   footer { border-top:1px solid var(--line); padding:28px 0 40px; font-size:14px; color:var(--soft); }
   footer .wrap { display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; }
+  .svc .grid { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .svc .card { position:relative; }
+  .svc .ico { font-size:26px; margin-bottom:10px; display:block; }
+  .svc ul { list-style:none; margin-top:10px; color:var(--soft); font-size:15px; display:grid; gap:4px; }
+  .svc li::before { content:"·  "; color:#9A7417; font-weight:800; }
+  .soon { background:var(--navy2); color:var(--cream); }
+  .soon h2 { color:var(--cream); }
+  .soon .kicker { color:var(--gold); }
+  .soon .intro { color:rgba(244,241,234,.8); max-width:620px; margin-top:10px; }
+  .soon .card { background:rgba(255,255,255,.05); border-color:rgba(244,241,234,.15); }
+  .soon .card h3 { color:var(--cream); }
+  .soon .card p { color:rgba(244,241,234,.78); }
+  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--navy); background:var(--gold); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
+  body, header, .soon, .card, footer { transition:background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease; }
+  body.night { --cream:#E8E3D7; --card:#F3EFE6; --line:#D6D0C1; }
+  body.night header, body.night .soon, body.night .app { background:#141F38; }
+  body.night .hero img { box-shadow:0 0 0 4px var(--gold), 0 0 46px rgba(233,185,73,.28); }
   @media (min-width:760px) { .app { grid-template-columns:1.3fr 1fr; align-items:center; } }
 </style>
 </head>
@@ -115,7 +132,34 @@
   </div>
 </section>
 
-<section class="contact" style="padding-top:8px">
+<section class="svc" id="services" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kicker" data-t="svcK">Services</div>
+    <h2 data-t="svcT">We can build it for you</h2>
+    <p style="color:var(--soft);max-width:620px;margin-top:10px" data-t="svcI">Have an idea, a messy process or a topic your users find hard? We turn it into something clear and easy to use.</p>
+    <div class="grid">
+      <div class="card"><span class="ico">📱</span><h3 data-t="s1t">App building</h3><p data-t="s1b">From idea to a working app for phone and web, built step by step with you.</p></div>
+      <div class="card"><span class="ico">🧭</span><h3 data-t="s2t">Make it simple</h3><p data-t="s2b">We look at what confuses your users and suggest clearer words, screens and steps.</p></div>
+      <div class="card"><span class="ico">🎓</span><h3 data-t="s3t">Learning content</h3><p data-t="s3b">Short lessons, quizzes and explainers that make a hard topic easy to follow.</p></div>
+      <div class="card"><span class="ico">🌍</span><h3 data-t="s4t">Three languages</h3><p data-t="s4b">English, Norwegian and Portuguese, written by people who speak them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soon" id="soon">
+  <div class="wrap">
+    <div class="kicker" data-t="soonK">Coming soon</div>
+    <h2 data-t="soonT">What we're building next</h2>
+    <p class="intro" data-t="soonI">Two new ways to learn with Sete Lab. Want to hear when they open? Send us a short email.</p>
+    <div class="grid">
+      <div class="card"><span class="badge" data-t="soonB">Coming soon</span><h3>Ask &amp; Explain</h3><p data-t="ae">Ask a question about money, apps or anything confusing, and get a clear answer from a real person.</p></div>
+      <div class="card"><span class="badge" data-t="soonB2">Coming soon</span><h3>From Zero to Hero</h3><p data-t="z2h">Step-by-step courses that start from the very beginning and take you all the way.</p></div>
+    </div>
+    <a class="btn gold" href="mailto:post@setelab.no?subject=Keep%20me%20posted" data-t="soonBtn">Keep me posted</a>
+  </div>
+</section>
+
+<section class="contact">
   <div class="wrap">
     <div class="kicker" data-t="workK">Work with us</div>
     <h2 data-t="workT">Something too complicated?</h2>
@@ -144,7 +188,14 @@ var T = {
     f1:"Leksjoner fra «hva er en bank?» til «hva er P/E?»", f2:"En tidsmaskin gjennom ekte markedshistorie", f3:"Quizer, oppdrag og kursbevis",
     appBtn:"Åpne Seventh Sense", appMeta:"Gratis beta · English, Norsk, Português · Læring, ikke finansiell rådgivning",
     workK:"Jobb med oss", workT:"Noe som er for komplisert?", workB:"Sliter brukerne dine med noe? Vi kan hjelpe deg å gjøre det om til en tydelig, enkel app. Si hei:",
-    workBtn:"Send oss en e-post", foot:"Ingen informasjonskapsler. Vi teller bare besøk anonymt." },
+    workBtn:"Send oss en e-post", foot:"Ingen informasjonskapsler. Vi teller bare besøk anonymt.", svcK:"Tjenester", svcT:"Vi kan lage den for deg", svcI:"Har du en idé, en rotete prosess eller et tema brukerne dine synes er vanskelig? Vi gjør det om til noe tydelig og enkelt å bruke.",
+    s1t:"Apputvikling", s1b:"Fra idé til en app som virker på mobil og nett, laget steg for steg sammen med deg.",
+    s2t:"Gjør det enkelt", s2b:"Vi ser på hva som forvirrer brukerne dine og foreslår tydeligere ord, skjermer og steg.",
+    s3t:"Læringsinnhold", s3b:"Korte leksjoner, quizer og forklaringer som gjør et vanskelig tema lett å følge.",
+    s4t:"Tre språk", s4b:"Engelsk, norsk og portugisisk, skrevet av folk som snakker dem.",
+    soonK:"Kommer snart", soonT:"Det vi lager nå", soonI:"To nye måter å lære på med Sete Lab. Vil du vite når de åpner? Send oss en kort e-post.",
+    soonB:"Kommer snart", soonB2:"Kommer snart", ae:"Still et spørsmål om penger, apper eller noe forvirrende, og få et tydelig svar fra et ekte menneske.",
+    z2h:"Kurs steg for steg som starter helt fra begynnelsen og tar deg hele veien.", soonBtn:"Hold meg oppdatert" },
   pt: { tag:"Damos sentido a tudo o resto.", lead:"Um pequeno estúdio em Oslo que transforma coisas complicadas em aplicações simples: para as nossas ideias, e para quem precisa de uma.", seven:"«Sete» é o número sete em português.",
     whatK:"O que fazemos", whatT:"Entra complicado, sai simples",
     c1t:"Aplicações simples", c1b:"Dinheiro, regras, sistemas: temas que a maioria acha confusos, explicados em palavras simples e passos pequenos.",
@@ -155,7 +206,14 @@ var T = {
     f1:"Lições desde «o que é um banco?» até «o que é o P/E?»", f2:"Uma máquina do tempo pela história real dos mercados", f3:"Questionários, missões e um certificado",
     appBtn:"Abrir o Seventh Sense", appMeta:"Beta gratuita · English, Norsk, Português · Educação, não aconselhamento financeiro",
     workK:"Trabalhe connosco", workT:"Algo complicado demais?", workB:"Se os seus utilizadores têm dificuldades com alguma coisa, podemos ajudar a transformá-la numa aplicação clara e simples. Diga olá:",
-    workBtn:"Envie-nos um e-mail", foot:"Sem cookies. Só contamos visitas de forma anónima." }
+    workBtn:"Envie-nos um e-mail", foot:"Sem cookies. Só contamos visitas de forma anónima.", svcK:"Serviços", svcT:"Podemos criá-la para si", svcI:"Tem uma ideia, um processo confuso ou um tema que os seus utilizadores acham difícil? Transformamo-lo em algo claro e fácil de usar.",
+    s1t:"Criação de aplicações", s1b:"Da ideia a uma aplicação que funciona no telemóvel e na web, feita passo a passo consigo.",
+    s2t:"Tornar simples", s2b:"Vemos o que confunde os seus utilizadores e sugerimos palavras, ecrãs e passos mais claros.",
+    s3t:"Conteúdo educativo", s3b:"Lições curtas, questionários e explicações que tornam um tema difícil fácil de seguir.",
+    s4t:"Três línguas", s4b:"Inglês, norueguês e português, escritos por quem os fala.",
+    soonK:"Em breve", soonT:"O que estamos a criar a seguir", soonI:"Duas novas formas de aprender com a Sete Lab. Quer saber quando abrem? Envie-nos um e-mail curto.",
+    soonB:"Em breve", soonB2:"Em breve", ae:"Faça uma pergunta sobre dinheiro, aplicações ou algo confuso, e receba uma resposta clara de uma pessoa real.",
+    z2h:"Cursos passo a passo que começam do zero e o levam até ao fim.", soonBtn:"Mantenham-me informado" }
 };
 var HELLO = {
   en: { morning:"Good morning 👋 Welcome to Sete Lab", afternoon:"Good afternoon 👋 Welcome to Sete Lab", evening:"Good evening 👋 Welcome to Sete Lab", night:"Up late? Us too 🌙" },
@@ -173,7 +231,9 @@ function partOfDay() {
 function showHello() {
   var el = document.getElementById('hello');
   if (!el) return;
-  el.textContent = (HELLO[curLang] || HELLO.en)[partOfDay()];
+  var pod = partOfDay();
+  document.body.classList.toggle('night', pod === 'night');
+  el.textContent = (HELLO[curLang] || HELLO.en)[pod];
   el.classList.add('show');
 }
 setInterval(showHello, 60000);
