@@ -25,6 +25,9 @@
   .langs button { background:transparent; color:var(--cream); border:1px solid rgba(244,241,234,.35); border-radius:999px; padding:5px 11px; font-size:13px; cursor:pointer; font-family:inherit; }
   .langs button.on { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
   .hero { text-align:center; padding:56px 0 76px; }
+  .hello { display:inline-block; background:rgba(233,185,73,.14); color:var(--gold); border:1px solid rgba(233,185,73,.45); border-radius:999px; padding:7px 16px; font-size:15px; font-weight:600; margin-bottom:24px; min-height:38px; opacity:0; transition:opacity .6s ease; }
+  .hello.show { opacity:1; }
+  @media (max-width:480px) { .hello { font-size:14px; padding:6px 14px; } }
   .hero img { width:150px; height:150px; border-radius:50%; box-shadow:0 0 0 4px var(--gold); }
   .brand img { border-radius:50%; box-shadow:0 0 0 2px var(--gold); }
   .ring { border-radius:50%; box-shadow:0 0 0 5px var(--gold); }
@@ -68,6 +71,7 @@
       </div>
     </nav>
     <div class="hero">
+      <div class="hello" id="hello" aria-live="polite"></div><br>
       <img src="seal.png" alt="Sete Lab seal">
       <h1>Sete Lab</h1>
       <div class="tag" data-t="tag">We make sense of everything else.</div>
@@ -153,6 +157,26 @@ var T = {
     workK:"Trabalhe connosco", workT:"Algo complicado demais?", workB:"Se os seus utilizadores têm dificuldades com alguma coisa, podemos ajudar a transformá-la numa aplicação clara e simples. Diga olá:",
     workBtn:"Envie-nos um e-mail", foot:"Sem cookies. Só contamos visitas de forma anónima." }
 };
+var HELLO = {
+  en: { morning:"Good morning 👋 Welcome to Sete Lab", afternoon:"Good afternoon 👋 Welcome to Sete Lab", evening:"Good evening 👋 Welcome to Sete Lab", night:"Up late? Us too 🌙" },
+  nb: { morning:"God morgen 👋 Velkommen til Sete Lab", afternoon:"God ettermiddag 👋 Velkommen til Sete Lab", evening:"God kveld 👋 Velkommen til Sete Lab", night:"Oppe sent? Det er vi også 🌙" },
+  pt: { morning:"Bom dia 👋 Boas-vindas à Sete Lab", afternoon:"Boa tarde 👋 Boas-vindas à Sete Lab", evening:"Boa noite 👋 Boas-vindas à Sete Lab", night:"Ainda acordado? Nós também 🌙" }
+};
+var curLang = 'en';
+function partOfDay() {
+  var h = new Date().getHours();
+  if (h >= 5 && h < 12) return 'morning';
+  if (h >= 12 && h < 17) return 'afternoon';
+  if (h >= 17 && h < 23) return 'evening';
+  return 'night';
+}
+function showHello() {
+  var el = document.getElementById('hello');
+  if (!el) return;
+  el.textContent = (HELLO[curLang] || HELLO.en)[partOfDay()];
+  el.classList.add('show');
+}
+setInterval(showHello, 60000);
 var EN = {};
 document.querySelectorAll('[data-t]').forEach(function (el) { EN[el.getAttribute('data-t')] = el.textContent; });
 T.en = EN;
@@ -161,11 +185,14 @@ function setLang(l) {
   document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (d[k]) el.textContent = d[k]; });
   document.querySelectorAll('.langs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); });
   document.documentElement.lang = l === 'nb' ? 'no' : l;
+  curLang = T[l] ? l : 'en';
+  showHello();
 }
 document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-l')); }); });
 var nl = (navigator.language || 'en').toLowerCase();
 if (nl.indexOf('nb') === 0 || nl.indexOf('nn') === 0 || nl.indexOf('no') === 0) setLang('nb');
 else if (nl.indexOf('pt') === 0) setLang('pt');
+else showHello();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d04447a72a2440f391e887f15f18a268"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
