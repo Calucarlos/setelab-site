@@ -73,14 +73,21 @@
   .soon .card p { color:rgba(244,241,234,.78); }
   .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--navy); background:var(--gold); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
   body, header, .soon, .card, footer { transition:background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease; }
-  body.night { background:#0E1628; color:#ECE8DF; --soft:#A9B1C3; --line:#26324F; --card:#17223B; }
-  body.night .kicker { color:var(--gold); }
-  body.night .num { background:#0E1628; box-shadow:0 0 0 1px rgba(233,185,73,.5); }
-  body.night .btn.dark { background:var(--gold); color:var(--navy); }
-  body.night .svc li::before { color:var(--gold); }
-  body.night footer { color:var(--soft); }
-  body.night header, body.night .soon, body.night .app { background:#141F38; }
-  body.night .hero img { box-shadow:0 0 0 4px var(--gold), 0 0 46px rgba(233,185,73,.28); }
+  body.night { background:#131722; color:#C9CCD4; --soft:#8B909C; --line:#2A2E39; --card:#1E222D; --gold:#D9AE4C; }
+  body.night header, body.night .soon, body.night .app { background:#171B26; color:#C9CCD4; }
+  body.night .hero p.lead, body.night .app p, body.night .soon .intro, body.night .soon .card p { color:#9DA2AE; }
+  body.night .hero .seven, body.night .meta { color:#6F7480; }
+  body.night .soon .card { background:#1E222D; border-color:#2A2E39; }
+  body.night .soon h2, body.night .soon .card h3 { color:#C9CCD4; }
+  body.night .langs button { color:#9DA2AE; border-color:#363A45; }
+  body.night .langs button.on { color:#131722; border-color:var(--gold); }
+  body.night .kicker { color:#B8964A; }
+  body.night .num { background:#131722; color:var(--gold); box-shadow:0 0 0 1px #4A4232; }
+  body.night .btn.dark { background:var(--gold); color:#131722; }
+  body.night .btn.gold { color:#131722; }
+  body.night .hello { background:rgba(217,174,76,.08); border-color:rgba(217,174,76,.3); }
+  body.night .hero img { box-shadow:0 0 0 4px var(--gold); }
+  body.night footer { color:#6F7480; }
   @media (min-width:760px) { .app { grid-template-columns:1.3fr 1fr; align-items:center; } }
 </style>
 </head>
