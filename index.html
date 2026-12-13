@@ -73,7 +73,12 @@
   .soon .card p { color:rgba(244,241,234,.78); }
   .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--navy); background:var(--gold); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
   body, header, .soon, .card, footer { transition:background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease; }
-  body.night { --cream:#E8E3D7; --card:#F3EFE6; --line:#D6D0C1; }
+  body.night { background:#0E1628; color:#ECE8DF; --soft:#A9B1C3; --line:#26324F; --card:#17223B; }
+  body.night .kicker { color:var(--gold); }
+  body.night .num { background:#0E1628; box-shadow:0 0 0 1px rgba(233,185,73,.5); }
+  body.night .btn.dark { background:var(--gold); color:var(--navy); }
+  body.night .svc li::before { color:var(--gold); }
+  body.night footer { color:var(--soft); }
   body.night header, body.night .soon, body.night .app { background:#141F38; }
   body.night .hero img { box-shadow:0 0 0 4px var(--gold), 0 0 46px rgba(233,185,73,.28); }
   @media (min-width:760px) { .app { grid-template-columns:1.3fr 1fr; align-items:center; } }
