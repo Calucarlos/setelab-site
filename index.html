@@ -61,6 +61,13 @@
   footer .wrap { display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; }
   .svc .grid { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
   .svc .card { position:relative; }
+  .work .card h3 { margin-bottom:2px; }
+  .work .type { color:#9A7417; font-size:14px; font-weight:700; margin-bottom:10px; }
+  .work .card { display:flex; flex-direction:column; }
+  .work .card p { margin-bottom:16px; }
+  .work .card .btn { margin-top:auto; align-self:flex-start; }
+  body.night .work .type { color:#B8964A; }
+
   .svc .ico { font-size:26px; margin-bottom:10px; display:block; }
   .svc ul { list-style:none; margin-top:10px; color:var(--soft); font-size:15px; display:grid; gap:4px; }
   .svc li::before { content:"·  "; color:#9A7417; font-weight:800; }
@@ -159,6 +166,15 @@
   </div>
 </section>
 
+<section class="work" id="work" hidden>
+  <div class="wrap">
+    <div class="kicker" data-t="pfK">Our work</div>
+    <h2 data-t="pfT">Made by Sete Lab</h2>
+    <p style="color:var(--soft);max-width:620px;margin-top:10px" data-t="pfI">A few of the sites and apps we have built for people and businesses.</p>
+    <div class="grid" id="workGrid"></div>
+  </div>
+</section>
+
 <section class="soon" id="soon">
   <div class="wrap">
     <div class="kicker" data-t="soonK">Coming soon</div>
@@ -208,7 +224,7 @@ var T = {
     s4t:"Tre språk", s4b:"Engelsk, norsk og portugisisk, skrevet av folk som snakker dem.",
     soonK:"Kommer snart", soonT:"Det vi lager nå", soonI:"To nye måter å lære på med Sete Lab. Vil du vite når de åpner? Send oss en kort e-post.",
     soonB:"Kommer snart", soonB2:"Kommer snart", ae:"Still et spørsmål om penger, apper eller noe forvirrende, og få et tydelig svar fra et ekte menneske.",
-    z2h:"Kurs steg for steg som starter helt fra begynnelsen og tar deg hele veien.", soonBtn:"Hold meg oppdatert" },
+    z2h:"Kurs steg for steg som starter helt fra begynnelsen og tar deg hele veien.", soonBtn:"Hold meg oppdatert", pfK:"Vårt arbeid", pfT:"Laget av Sete Lab", pfI:"Noen av nettsidene og appene vi har laget for folk og bedrifter." },
   pt: { tag:"Damos sentido a tudo o resto.", lead:"Um pequeno estúdio em Oslo que transforma coisas complicadas em aplicações simples: para as nossas ideias, e para quem precisa de uma.", seven:"«Sete» é o número sete em português.",
     whatK:"O que fazemos", whatT:"Entra complicado, sai simples",
     c1t:"Aplicações simples", c1b:"Dinheiro, regras, sistemas: temas que a maioria acha confusos, explicados em palavras simples e passos pequenos.",
@@ -226,7 +242,7 @@ var T = {
     s4t:"Três línguas", s4b:"Inglês, norueguês e português, escritos por quem os fala.",
     soonK:"Em breve", soonT:"O que estamos a criar a seguir", soonI:"Duas novas formas de aprender com a Sete Lab. Quer saber quando abrem? Envie-nos um e-mail curto.",
     soonB:"Em breve", soonB2:"Em breve", ae:"Faça uma pergunta sobre dinheiro, aplicações ou algo confuso, e receba uma resposta clara de uma pessoa real.",
-    z2h:"Cursos passo a passo que começam do zero e o levam até ao fim.", soonBtn:"Mantenham-me informado" }
+    z2h:"Cursos passo a passo que começam do zero e o levam até ao fim.", soonBtn:"Mantenham-me informado", pfK:"O nosso trabalho", pfT:"Feito pela Sete Lab", pfI:"Alguns dos sites e aplicações que criámos para pessoas e empresas." }
 };
 var HELLO = {
   en: { morning:"Good morning 👋 Welcome to Sete Lab", afternoon:"Good afternoon 👋 Welcome to Sete Lab", evening:"Good evening 👋 Welcome to Sete Lab", night:"Up late? Us too 🌙" },
@@ -259,6 +275,32 @@ function showHello() {
   el.classList.add('show');
 }
 setInterval(showHello, 60000);
+// "Our work": a project shows only once its url is filled in (and the client has said OK to being shown).
+var WORK = [
+  { url: '', name: 'Gabriel Simbine',
+    type: { en: 'Musician website', nb: 'Nettside for musiker', pt: 'Site de músico' },
+    desc: { en: 'A home for his music, shows and the band Mozgroove.', nb: 'Et hjem for musikken hans, konserter og bandet Mozgroove.', pt: 'Uma casa para a sua música, concertos e a banda Mozgroove.' } },
+  { url: '', name: 'Mar \u00e0 Vista',
+    type: { en: 'Restaurant website and app, Maputo', nb: 'Nettside og app for restaurant, Maputo', pt: 'Site e aplicação de restaurante, Maputo' },
+    desc: { en: 'Menu, opening hours and directions, on any phone.', nb: 'Meny, åpningstider og veibeskrivelse, på alle mobiler.', pt: 'Menu, horário e como chegar, em qualquer telemóvel.' } }
+];
+var VISIT = { en: 'Visit', nb: 'Besøk', pt: 'Visitar' };
+function showWork() {
+  var grid = document.getElementById('workGrid');
+  var sec = document.getElementById('work');
+  if (!grid || !sec) return;
+  var live = WORK.filter(function (w) { return w.url; });
+  sec.hidden = live.length === 0;
+  grid.innerHTML = '';
+  live.forEach(function (w) {
+    var c = document.createElement('div'); c.className = 'card';
+    var h = document.createElement('h3'); h.textContent = w.name;
+    var t = document.createElement('div'); t.className = 'type'; t.textContent = w.type[curLang] || w.type.en;
+    var p = document.createElement('p'); p.textContent = w.desc[curLang] || w.desc.en;
+    var a = document.createElement('a'); a.className = 'btn dark'; a.href = w.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = VISIT[curLang] || VISIT.en;
+    c.appendChild(h); c.appendChild(t); c.appendChild(p); c.appendChild(a); grid.appendChild(c);
+  });
+}
 var EN = {};
 document.querySelectorAll('[data-t]').forEach(function (el) { EN[el.getAttribute('data-t')] = el.textContent; });
 T.en = EN;
@@ -269,12 +311,13 @@ function setLang(l) {
   document.documentElement.lang = l === 'nb' ? 'no' : l;
   curLang = T[l] ? l : 'en';
   showHello();
+  showWork();
 }
 document.querySelectorAll('.langs button[data-l]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-l')); }); });
 var nl = (navigator.language || 'en').toLowerCase();
 if (nl.indexOf('nb') === 0 || nl.indexOf('nn') === 0 || nl.indexOf('no') === 0) setLang('nb');
 else if (nl.indexOf('pt') === 0) setLang('pt');
-else showHello();
+else { showHello(); showWork(); }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d04447a72a2440f391e887f15f18a268"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
