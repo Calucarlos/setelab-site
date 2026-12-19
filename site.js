@@ -91,7 +91,7 @@ var TEAM = [
   { show: true, name: 'Cal\u00fa Tsemane',
     role: { en: 'Founder & CEO', nb: 'Gründer og daglig leder', pt: 'Fundador e CEO' },
     bio: { en: 'Sets the direction and builds the apps and websites.', nb: 'Setter retningen og lager appene og nettsidene.', pt: 'Define a direção e constrói as aplicações e os sites.' } },
-  { show: false, name: 'Lilliana Donaldo',
+  { show: true, name: 'Lilliana Donaldo',
     role: { en: 'Founding Product Lead', nb: 'Produktleder', pt: 'Líder de Produto' },
     bio: { en: 'Makes sure we build the right things, in the right order.', nb: 'Sørger for at vi lager de riktige tingene, i riktig rekkefølge.', pt: 'Garante que construímos as coisas certas, pela ordem certa.' } },
   { show: false, name: 'Ellisiv Brattfjord',
