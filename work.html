@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our work · Sete Lab</title>
+<meta name="description" content="Apps and websites made by Sete Lab.">
+<meta property="og:title" content="Our work · Sete Lab">
+<meta property="og:description" content="Apps and websites made by Sete Lab.">
+<meta property="og:image" content="https://setelab.no/seal.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html" data-page="index.html"><img src="seal.png" alt="">Sete Lab</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button id="mode" class="mode" type="button" aria-label="Night mode" title="Night mode">🌙</button><button data-l="en" class="on">EN</button><button data-l="nb">NO</button><button data-l="pt">PT</button>
+      </div>
+    </div>
+    <nav class="links" aria-label="Pages">
+      <a href="index.html" data-page="index.html" data-t="navHome">Home</a>
+      <a href="pricing.html" data-page="pricing.html" data-t="navPrices">Prices</a>
+      <a href="how-we-work.html" data-page="how-we-work.html" data-t="navHow">How we work</a>
+      <a href="work.html" data-page="work.html" data-t="navWork" class="here" aria-current="page">Our work</a>
+      <a href="apps.html" data-page="apps.html" data-t="navApps">Apps</a>
+      <a href="team.html" data-page="team.html" data-t="navTeam">Team</a>
+    </nav>
+    <div class="page-hero">
+      <div class="kicker" data-t="hK">Our work</div>
+      <h1 data-t="hT">Made by Sete Lab</h1>
+      <p data-t="hL">The apps and websites we have built, for ourselves and for others.</p>
+    </div>
+  </div>
+</header>
+
+<section class="first">
+  <div class="wrap work">
+    <div class="grid" id="workGrid">
+      <div class="card">
+        <h3>Seventh Sense</h3>
+        <div class="type" data-t="ssType">Our own app · Education</div>
+        <p data-t="ssB">An app that teaches how investing works with pretend money, in English, Norwegian and Portuguese.</p>
+        <a class="btn dark" href="https://seventh-app.expo.app" target="_blank" rel="noopener" data-t="ssBtn">Open the app</a>
+      </div>
+      <div class="card">
+        <h3>setelab.no</h3>
+        <div class="type" data-t="siteType">Our own website</div>
+        <p data-t="siteB">Three languages, a greeting by time of day and a night mode. No cookies.</p>
+      </div>
+    </div>
+    <div class="note" id="workEmpty" data-t="empty"><b>Client projects are on the way.</b> The first websites and apps for businesses are being built now, and will appear here once they launch.</div>
+    <a class="btn dark" href="mailto:post@setelab.no" data-t="workCta">Want yours here? Write to us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sete Lab · Oslo, Norway · <a href="mailto:post@setelab.no">post@setelab.no</a></span>
+    <span data-t="foot">No cookies. We only count visits anonymously.</span>
+  </div>
+</footer>
+
+<script>
+window.PAGE_T = {
+ "nb": {
+  "hK": "Vårt arbeid",
+  "hT": "Laget av Sete Lab",
+  "hL": "Appene og nettsidene vi har laget, for oss selv og for andre.",
+  "ssType": "Vår egen app · Læring",
+  "ssB": "En app som lærer deg hvordan investering fungerer med lekepenger, på engelsk, norsk og portugisisk.",
+  "ssBtn": "Åpne appen",
+  "siteType": "Vår egen nettside",
+  "siteB": "Tre språk, en hilsen etter tid på døgnet og nattmodus. Ingen informasjonskapsler.",
+  "empty": "<b>Kundeprosjekter er på vei.</b> De første nettsidene og appene for bedrifter lages nå, og vises her når de lanseres.",
+  "workCta": "Vil du være her? Skriv til oss"
+ },
+ "pt": {
+  "hK": "O nosso trabalho",
+  "hT": "Feito pela Sete Lab",
+  "hL": "As aplicações e os sites que criámos, para nós e para outros.",
+  "ssType": "A nossa aplicação · Educação",
+  "ssB": "Uma aplicação que ensina como funciona investir com dinheiro a fingir, em inglês, norueguês e português.",
+  "ssBtn": "Abrir a aplicação",
+  "siteType": "O nosso site",
+  "siteB": "Três línguas, uma saudação conforme a hora do dia e modo noturno. Sem cookies.",
+  "empty": "<b>Os projetos de clientes estão a caminho.</b> Os primeiros sites e aplicações para empresas estão a ser feitos agora, e aparecem aqui quando forem lançados.",
+  "workCta": "Quer o seu aqui? Escreva-nos"
+ }
+};
+</script>
+<script src="site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d04447a72a2440f391e887f15f18a268"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

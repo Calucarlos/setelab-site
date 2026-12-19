@@ -5,109 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sete Lab · We make sense of everything else</title>
 <meta name="description" content="Sete Lab is a small studio in Oslo that turns complicated things into simple apps. Makers of Seventh Sense.">
-<meta property="og:title" content="Sete Lab">
-<meta property="og:description" content="We make sense of everything else. Simple apps for complicated things.">
+<meta property="og:title" content="Sete Lab · We make sense of everything else">
+<meta property="og:description" content="Sete Lab is a small studio in Oslo that turns complicated things into simple apps. Makers of Seventh Sense.">
 <meta property="og:image" content="https://setelab.no/seal.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root { --navy:#14213D; --navy2:#22355F; --gold:#E9B949; --cream:#F4F1EA; --ink:#14213D; --soft:#4A5568; --card:#FFFFFF; --line:#E4DFD3; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
-  header { background:var(--navy2); color:var(--cream); }
-  nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px; text-decoration:none; }
-  .brand img { width:34px; height:34px; }
-  .langs { display:flex; gap:6px; }
-  .langs button { background:transparent; color:var(--cream); border:1px solid rgba(244,241,234,.35); border-radius:999px; padding:5px 11px; font-size:13px; cursor:pointer; font-family:inherit; }
-  .langs button.mode { font-size:14px; padding:4px 10px; margin-right:4px; }
-  .langs button.on { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
-  .hero { text-align:center; padding:56px 0 76px; }
-  .hello { display:inline-block; background:rgba(233,185,73,.14); color:var(--gold); border:1px solid rgba(233,185,73,.45); border-radius:999px; padding:7px 16px; font-size:15px; font-weight:600; margin-bottom:24px; min-height:38px; opacity:0; transition:opacity .6s ease; }
-  .hello.show { opacity:1; }
-  @media (max-width:480px) { .hello { font-size:14px; padding:6px 14px; } }
-  .hero img { width:150px; height:150px; border-radius:50%; box-shadow:0 0 0 4px var(--gold); }
-  .brand img { border-radius:50%; box-shadow:0 0 0 2px var(--gold); }
-  .ring { border-radius:50%; box-shadow:0 0 0 5px var(--gold); }
-  .hero h1 { font-size:clamp(40px,7vw,64px); line-height:1.05; margin-top:22px; letter-spacing:-1px; }
-  .hero .tag { color:var(--gold); font-size:clamp(18px,2.6vw,22px); margin-top:10px; }
-  .hero p.lead { max-width:560px; margin:22px auto 0; color:rgba(244,241,234,.82); font-size:18px; }
-  .hero .seven { margin-top:14px; font-size:14px; color:rgba(244,241,234,.6); }
-  section { padding:64px 0; }
-  h2 { font-size:30px; letter-spacing:-.5px; }
-  .kicker { color:#9A7417; font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:28px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
-  .card h3 { font-size:19px; margin-bottom:6px; }
-  .card p { color:var(--soft); }
-  .num { display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); align-items:center; justify-content:center; font-weight:800; margin-bottom:12px; }
-  .app { display:grid; grid-template-columns:1fr; gap:22px; background:var(--navy2); color:var(--cream); border-radius:20px; padding:32px; margin-top:28px; }
-  .app h3 { font-size:28px; }
-  .app .sub { color:var(--gold); margin-top:2px; }
-  .app p { color:rgba(244,241,234,.85); margin-top:12px; }
-  .app ul { list-style:none; margin-top:16px; display:grid; gap:8px; }
-  .app li::before { content:"✓  "; color:var(--gold); font-weight:700; }
-  .meta { font-size:14px; color:rgba(244,241,234,.6); margin-top:16px; }
-  .btn { display:inline-block; text-decoration:none; font-weight:700; padding:13px 22px; border-radius:999px; margin-top:22px; }
-  .btn.gold { background:var(--gold); color:var(--navy); }
-  .btn.dark { background:var(--navy); color:var(--cream); }
-  .contact { text-align:center; }
-  .contact p { color:var(--soft); max-width:560px; margin:12px auto 0; font-size:17px; }
-  .mail { font-size:22px; font-weight:700; margin-top:14px; display:inline-block; }
-  footer { border-top:1px solid var(--line); padding:28px 0 40px; font-size:14px; color:var(--soft); }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; }
-  .svc .grid { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
-  .svc .card { position:relative; }
-  .work .card h3 { margin-bottom:2px; }
-  .work .type { color:#9A7417; font-size:14px; font-weight:700; margin-bottom:10px; }
-  .work .card { display:flex; flex-direction:column; }
-  .work .card p { margin-bottom:16px; }
-  .work .card .btn { margin-top:auto; align-self:flex-start; }
-  body.night .work .type { color:#B8964A; }
-
-  .svc .ico { font-size:26px; margin-bottom:10px; display:block; }
-  .svc ul { list-style:none; margin-top:10px; color:var(--soft); font-size:15px; display:grid; gap:4px; }
-  .svc li::before { content:"·  "; color:#9A7417; font-weight:800; }
-  .soon { background:var(--navy2); color:var(--cream); }
-  .soon h2 { color:var(--cream); }
-  .soon .kicker { color:var(--gold); }
-  .soon .intro { color:rgba(244,241,234,.8); max-width:620px; margin-top:10px; }
-  .soon .card { background:rgba(255,255,255,.05); border-color:rgba(244,241,234,.15); }
-  .soon .card h3 { color:var(--cream); }
-  .soon .card p { color:rgba(244,241,234,.78); }
-  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--navy); background:var(--gold); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
-  body, header, .soon, .card, footer { transition:background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease; }
-  body.night { background:#131722; color:#C9CCD4; --soft:#8B909C; --line:#2A2E39; --card:#1E222D; --gold:#D9AE4C; }
-  body.night header, body.night .soon, body.night .app { background:#171B26; color:#C9CCD4; }
-  body.night .hero p.lead, body.night .app p, body.night .soon .intro, body.night .soon .card p { color:#9DA2AE; }
-  body.night .hero .seven, body.night .meta { color:#6F7480; }
-  body.night .soon .card { background:#1E222D; border-color:#2A2E39; }
-  body.night .soon h2, body.night .soon .card h3 { color:#C9CCD4; }
-  body.night .langs button { color:#9DA2AE; border-color:#363A45; }
-  body.night .langs button.on { color:#131722; border-color:var(--gold); }
-  body.night .kicker { color:#B8964A; }
-  body.night .num { background:#131722; color:var(--gold); box-shadow:0 0 0 1px #4A4232; }
-  body.night .btn.dark { background:var(--gold); color:#131722; }
-  body.night .btn.gold { color:#131722; }
-  body.night .hello { background:rgba(217,174,76,.08); border-color:rgba(217,174,76,.3); }
-  body.night .hero img { box-shadow:0 0 0 4px var(--gold); }
-  body.night footer { color:#6F7480; }
-  @media (min-width:760px) { .app { grid-template-columns:1.3fr 1fr; align-items:center; } }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <nav>
-      <a class="brand" href="#"><img src="seal.png" alt="">Sete Lab</a>
+    <div class="topbar">
+      <a class="brand" href="index.html" data-page="index.html"><img src="seal.png" alt="">Sete Lab</a>
       <div class="langs" role="group" aria-label="Language">
         <button id="mode" class="mode" type="button" aria-label="Night mode" title="Night mode">🌙</button><button data-l="en" class="on">EN</button><button data-l="nb">NO</button><button data-l="pt">PT</button>
       </div>
+    </div>
+    <nav class="links" aria-label="Pages">
+      <a href="index.html" data-page="index.html" data-t="navHome" class="here" aria-current="page">Home</a>
+      <a href="pricing.html" data-page="pricing.html" data-t="navPrices">Prices</a>
+      <a href="how-we-work.html" data-page="how-we-work.html" data-t="navHow">How we work</a>
+      <a href="work.html" data-page="work.html" data-t="navWork">Our work</a>
+      <a href="apps.html" data-page="apps.html" data-t="navApps">Apps</a>
+      <a href="team.html" data-page="team.html" data-t="navTeam">Team</a>
     </nav>
-    <div class="hero">
+<div class="hero">
       <div class="hello" id="hello" aria-live="polite"></div><br>
       <img src="seal.png" alt="Sete Lab seal">
       <h1>Sete Lab</h1>
@@ -115,8 +37,10 @@
       <p class="lead" data-t="lead">A small studio in Oslo that turns complicated things into simple apps: for our own ideas, and for people who need one.</p>
       <p class="seven" data-t="seven">"Sete" means seven in Portuguese.</p>
     </div>
+  
   </div>
 </header>
+
 
 <section>
   <div class="wrap">
@@ -166,7 +90,7 @@
   </div>
 </section>
 
-<section class="work" id="work" hidden>
+<section class="work" id="work" data-hide-empty hidden>
   <div class="wrap">
     <div class="kicker" data-t="pfK">Our work</div>
     <h2 data-t="pfT">Made by Sete Lab</h2>
@@ -198,15 +122,16 @@
   </div>
 </section>
 
+
 <footer>
   <div class="wrap">
-    <span>© 2026 Sete Lab · Oslo, Norway</span>
+    <span>© 2026 Sete Lab · Oslo, Norway · <a href="mailto:post@setelab.no">post@setelab.no</a></span>
     <span data-t="foot">No cookies. We only count visits anonymously.</span>
   </div>
 </footer>
 
 <script>
-var T = {
+window.PAGE_T = {
   nb: { tag:"Vi gir mening til alt det andre.", lead:"Et lite studio i Oslo som gjør kompliserte ting om til enkle apper: for våre egne ideer, og for dem som trenger en.", seven:"«Sete» betyr sju på portugisisk.",
     whatK:"Hva vi gjør", whatT:"Komplisert inn, enkelt ut",
     c1t:"Enkle apper", c1b:"Penger, regler, systemer: temaer de fleste synes er forvirrende, forklart med enkle ord og små steg.",
@@ -244,81 +169,8 @@ var T = {
     soonB:"Em breve", soonB2:"Em breve", ae:"Faça uma pergunta sobre dinheiro, aplicações ou algo confuso, e receba uma resposta clara de uma pessoa real.",
     z2h:"Cursos passo a passo que começam do zero e o levam até ao fim.", soonBtn:"Mantenham-me informado", pfK:"O nosso trabalho", pfT:"Feito pela Sete Lab", pfI:"Alguns dos sites e aplicações que criámos para pessoas e empresas." }
 };
-var HELLO = {
-  en: { morning:"Good morning 👋 Welcome to Sete Lab", afternoon:"Good afternoon 👋 Welcome to Sete Lab", evening:"Good evening 👋 Welcome to Sete Lab", night:"Up late? Us too 🌙" },
-  nb: { morning:"God morgen 👋 Velkommen til Sete Lab", afternoon:"God ettermiddag 👋 Velkommen til Sete Lab", evening:"God kveld 👋 Velkommen til Sete Lab", night:"Oppe sent? Det er vi også 🌙" },
-  pt: { morning:"Bom dia 👋 Boas-vindas à Sete Lab", afternoon:"Boa tarde 👋 Boas-vindas à Sete Lab", evening:"Boa noite 👋 Boas-vindas à Sete Lab", night:"Ainda acordado? Nós também 🌙" }
-};
-var curLang = 'en';
-var manualNight = null;
-var MODE = { en:['Night mode','Day mode'], nb:['Nattmodus','Dagmodus'], pt:['Modo noturno','Modo diurno'] };
-document.getElementById('mode').addEventListener('click', function () {
-  manualNight = !document.body.classList.contains('night');
-  showHello();
-});
-function partOfDay() {
-  var h = new Date().getHours();
-  if (h >= 5 && h < 12) return 'morning';
-  if (h >= 12 && h < 17) return 'afternoon';
-  if (h >= 17 && h < 23) return 'evening';
-  return 'night';
-}
-function showHello() {
-  var el = document.getElementById('hello');
-  if (!el) return;
-  var pod = partOfDay();
-  var isNight = manualNight === null ? pod === 'night' : manualNight;
-  document.body.classList.toggle('night', isNight);
-  var mb = document.getElementById('mode');
-  if (mb) { mb.textContent = isNight ? '☀️' : '🌙'; var lbl = (MODE[curLang] || MODE.en)[isNight ? 1 : 0]; mb.title = lbl; mb.setAttribute('aria-label', lbl); }
-  el.textContent = (HELLO[curLang] || HELLO.en)[pod];
-  el.classList.add('show');
-}
-setInterval(showHello, 60000);
-// "Our work": a project shows only once its url is filled in (and the client has said OK to being shown).
-var WORK = [
-  { url: '', name: 'Gabriel Simbine',
-    type: { en: 'Musician website', nb: 'Nettside for musiker', pt: 'Site de músico' },
-    desc: { en: 'A home for his music, shows and the band Mozgroove.', nb: 'Et hjem for musikken hans, konserter og bandet Mozgroove.', pt: 'Uma casa para a sua música, concertos e a banda Mozgroove.' } },
-  { url: '', name: 'Mar \u00e0 Vista',
-    type: { en: 'Restaurant website and app, Maputo', nb: 'Nettside og app for restaurant, Maputo', pt: 'Site e aplicação de restaurante, Maputo' },
-    desc: { en: 'Menu, opening hours and directions, on any phone.', nb: 'Meny, åpningstider og veibeskrivelse, på alle mobiler.', pt: 'Menu, horário e como chegar, em qualquer telemóvel.' } }
-];
-var VISIT = { en: 'Visit', nb: 'Besøk', pt: 'Visitar' };
-function showWork() {
-  var grid = document.getElementById('workGrid');
-  var sec = document.getElementById('work');
-  if (!grid || !sec) return;
-  var live = WORK.filter(function (w) { return w.url; });
-  sec.hidden = live.length === 0;
-  grid.innerHTML = '';
-  live.forEach(function (w) {
-    var c = document.createElement('div'); c.className = 'card';
-    var h = document.createElement('h3'); h.textContent = w.name;
-    var t = document.createElement('div'); t.className = 'type'; t.textContent = w.type[curLang] || w.type.en;
-    var p = document.createElement('p'); p.textContent = w.desc[curLang] || w.desc.en;
-    var a = document.createElement('a'); a.className = 'btn dark'; a.href = w.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = VISIT[curLang] || VISIT.en;
-    c.appendChild(h); c.appendChild(t); c.appendChild(p); c.appendChild(a); grid.appendChild(c);
-  });
-}
-var EN = {};
-document.querySelectorAll('[data-t]').forEach(function (el) { EN[el.getAttribute('data-t')] = el.textContent; });
-T.en = EN;
-function setLang(l) {
-  var d = T[l] || EN;
-  document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (d[k]) el.textContent = d[k]; });
-  document.querySelectorAll('.langs button[data-l]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); });
-  document.documentElement.lang = l === 'nb' ? 'no' : l;
-  curLang = T[l] ? l : 'en';
-  showHello();
-  showWork();
-}
-document.querySelectorAll('.langs button[data-l]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-l')); }); });
-var nl = (navigator.language || 'en').toLowerCase();
-if (nl.indexOf('nb') === 0 || nl.indexOf('nn') === 0 || nl.indexOf('no') === 0) setLang('nb');
-else if (nl.indexOf('pt') === 0) setLang('pt');
-else { showHello(); showWork(); }
 </script>
+<script src="site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d04447a72a2440f391e887f15f18a268"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
