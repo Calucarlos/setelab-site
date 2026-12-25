@@ -59,7 +59,7 @@ function updateLinks() {
 // "Our work": a client project shows only once its url is filled in
 // (and the client has said OK to being shown).
 var WORK = [
-  { url: '', name: 'Gabriel Simbine',
+  { url: 'https://calucarlos.github.io/gabriel-simbine/', name: 'Gabriel Simbine',
     type: { en: 'Musician website', nb: 'Nettside for musiker', pt: 'Site de músico' },
     desc: { en: 'A home for his music, shows and the band Mozgroove.', nb: 'Et hjem for musikken hans, konserter og bandet Mozgroove.', pt: 'Uma casa para a sua música, concertos e a banda Mozgroove.' } },
   { url: '', name: 'Mar \u00e0 Vista',
